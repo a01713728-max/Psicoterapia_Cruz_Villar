@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultorio de Psicoterapia | Espacio Seguro y Profesional</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           VARIABLES Y CONFIGURACIÓN BASE
+           ========================================= */
+        :root {
+            --primary: #B5B4D9;
+            --secondary: #C5C6D9;
+            --bg-color: #F2F2F2;
+            --text-main: #0D0D0D;
+            --text-muted: #404040;
+            --white: #FFFFFF;
+            --shadow-light: rgba(13, 13, 13, 0.04);
+            --shadow-md: rgba(13, 13, 13, 0.08);
+            --radius: 12px;
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: var(--radius);
+        }
+
+        .section-padding {
+            padding: 100px 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Componentes Comunes */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--text-main);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* =========================================
+           NAVBAR (FIJA CON BLUR)
+           ========================================= */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(242, 242, 242, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(181, 180, 217, 0.15);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 20px var(--shadow-light);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 24px;
+        }
+
+        .logo img {
+            height: 75px;
+            object-fit: contain;
+            border-radius: 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-main);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background-color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        /* =========================================
+   HERO SECTION (SOLUCIÓN IMAGEN COMPLETA)
+   ========================================= */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    /* Mantenemos el fondo tenue */
+    background: linear-gradient(rgba(242, 242, 242, 0.88), rgba(242, 242, 242, 0.94)), url('consultoria.jpeg') no-repeat center center/cover;
+    padding-top: 120px; /* Un poco más de espacio superior por la navbar */
+    padding-bottom: 60px; /* Espacio inferior */
+}
+
+.hero-grid {
+    display: grid;
+    /* CAMBIO CLAVE: Ajustamos las columnas. 
+       La columna de texto es más ancha (1.4fr) y la de la imagen se ajusta a su contenido (auto) */
+    grid-template-columns: 1.4fr auto; 
+    gap: 40px; /* Reducimos un poco el gap para ganar espacio */
+    align-items: end; /* Alineamos la imagen al fondo del contenedor hero */
+}
+
+.hero-content {
+    /* Mismos estilos de animación */
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s forwards cubic-bezier(0.25, 1, 0.5, 1);
+    /* Alineamos el texto al centro verticalmente con respecto a la columna de la imagen si es necesario */
+    align-self: center; 
+    padding-bottom: 80px; /* Separamos el texto del fondo para que no choque con los pies de la imagen */
+}
+
+/* Reducimos ligeramente los tamaños de fuente en móviles/tablets si el texto es muy largo */
+.hero h1 {
+    font-size: 3.2rem;
+    color: var(--text-main);
+    margin-bottom: 24px;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    max-width: 550px;
+}
+
+.hero-image-wrapper {
+    /* Mismos estilos de animación */
+    opacity: 0;
+    transform: scale(0.95);
+    animation: fadeIn 1.2s 0.2s forwards cubic-bezier(0.25, 1, 0.5, 1);
+    
+    /* ELIMINAMOS: overflow: hidden, sombras y bordes redondeados del contenedor.
+       Queremos que la imagen flote libremente. */
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
+    
+    /* Mantenemos la posición a la derecha */
+    justify-self: end;
+}
+
+.hero-image-wrapper img {
+    /* ESTILOS CLAVE PARA LA IMAGEN ESBELTA */
+    display: block;
+    width: auto; /* No forzamos el ancho al 100% del contenedor */
+    max-width: 320px; /* Limitamos el ancho máximo para que no se coma la pantalla, pero que sea grande */
+    height: auto; /* Mantenemos la proporción natural */
+    
+    /* Forzamos que se vea completa */
+    object-fit: contain; 
+    
+    /* Opcional: Si quieres un borde redondeado sutil solo a la imagen, no al contenedor */
+    border-radius: var(--radius);
+}
+
+
+/* =========================================
+   SOBRE MÍ (SOLUCIÓN IMAGEN COMPLETA)
+   ========================================= */
+.about-grid {
+    display: grid;
+    /* Mismo cambio de layout: texto más ancho, imagen se ajusta a su ancho natural */
+    grid-template-columns: auto 1.2fr; 
+    gap: 60px;
+    align-items: center;
+}
+
+.about-image {
+    /* Eliminamos sombras y bordes del contenedor aquí también */
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
+    justify-self: center; /* Centramos la imagen en su columna estrecha */
+}
+
+.about-image img {
+    /* Estilos para mostrarla completa y esbelta */
+    display: block;
+    width: auto;
+    max-width: 300px; /* Un poco más pequeña que en el hero para esta sección */
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--radius);
+}
+
+/* Sección de Indicadores de Experiencia */
+        .experience-metrics {
+            margin-top: 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            border-top: 1px solid var(--bg-color);
+            padding-top: 40px;
+        }
+
+        .metric-badge {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metric-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--text-main);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .metric-number span {
+            color: var(--primary);
+        }
+
+        .metric-label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .experience-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .experience-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .experience-list li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+
+
+        /* =========================================
+           FORMACIÓN (GALERÍA)
+           ========================================= */
+        .formation {
+            background-color: var(--bg-color);
+        }
+
+        .formation-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px var(--shadow-light);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 35px var(--shadow-md);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            margin-bottom: 16px;
+        }
+
+        .gallery-item h3 {
+            font-size: 1.25rem;
+            text-align: center;
+            color: var(--text-main);
+        }
+
+        /* =========================================
+           SERVICIOS
+           ========================================= */
+        .services {
+            background-color: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 32px;
+        }
+
+        .service-card {
+            background-color: var(--bg-color);
+            padding: 40px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            background-color: var(--white);
+            border-color: var(--secondary);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 30px var(--shadow-light);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+       
+
+        /* =========================================
+           CONSULTORIO
+           ========================================= */
+        .office {
+            background-color: var(--white);
+        }
+
+        .office-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .office-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .office-img {
+            height: 300px;
+            object-fit: cover;
+            width: 100%;
+            box-shadow: 0 8px 20px var(--shadow-light);
+        }
+
+        .office-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .office-content p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+       /* =========================================
+   UBICACIÓN
+   ========================================= */
+.location {
+    background-color: var(--bg-color);
+}
+
+.map-container {
+    width: 100%;
+    /* height: 450px; ← ELIMINA O COMENTA ESTA LÍNEA */
+    background-color: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 12px 28px var(--shadow-light);
+    margin-bottom: 32px;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 450px; /* ← Mueve la altura aquí */
+    border: 0;
+}
+
+.location-details {
+    text-align: center;
+    padding: 20px; /* ← Agrega padding para separación */
+}
+
+.location-details h3 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+}
+
+        /* =========================================
+           AGENDA TU CITA (SISTEMA INTERACTIVO)
+           ========================================= */
+        .booking {
+            background-color: var(--white);
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        /* Estilos del Calendario Premium */
+        .calendar-wrapper {
+            background-color: var(--bg-color);
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 24px var(--shadow-light);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .calendar-header h3 {
+            font-size: 1.3rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+
+        .calendar-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            padding: 4px 10px;
+            transition: var(--transition);
+        }
+
+        .calendar-btn:hover {
+            color: var(--text-main);
+        }
+
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .day {
+            padding: 12px 0;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: var(--transition);
+            background-color: var(--white);
+        }
+
+        .day:hover:not(.empty):not(.disabled) {
+            background-color: var(--secondary);
+        }
+
+        .day.selected {
+            background-color: var(--primary);
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .day.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+            background-color: transparent;
+        }
+
+        .day.empty {
+            background-color: transparent;
+            cursor: default;
+        }
+
+        /* Horarios */
+        .time-wrapper {
+            margin-top: 32px;
+        }
+
+        .time-wrapper h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+            color: var(--text-muted);
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 12px;
+        }
+
+        .slot {
+            background-color: var(--white);
+            padding: 10px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .slot:hover:not(.disabled) {
+            border-color: var(--primary);
+        }
+
+        .slot.selected {
+            background-color: var(--text-main);
+            color: var(--white);
+        }
+
+        /* Estilos del Formulario */
+        .form-wrapper {
+            background-color: var(--bg-color);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 24px var(--shadow-light);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(13, 13, 13, 0.1);
+            background-color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(181, 180, 217, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .btn-whatsapp {
+            background-color: #0D0D0D;
+            color: var(--white);
+            width: 100%;
+            margin-top: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--text-muted);
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           CONTACTO
+           ========================================= */
+        /* Estilos base */
+        .contact-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Estilo de las tarjetas */
+        .contact-card {
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid #e0e0e0;
+        }
+
+        /* Estilo de los enlaces */
+        .contact-card a {
+            color: #333333;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        /* Efecto hover en la tarjeta - VERSIÓN MORADA */
+        .contact-card:hover {
+            border-color: #d5cffc; /* ← Borde morado */
+            box-shadow: 0 8px 25px rgba(213, 207, 252, 0.4); /* ← Sombra morada */
+            transform: translateY(-5px);
+            background: #faf8ff; /* ← Fondo ligeramente morado */
+        }
+
+        /* Efecto hover en el enlace - VERSIÓN MORADA */
+        .contact-card:hover a {
+            color: #6c5ce7; /* ← Morado más oscuro para el texto */
+            font-weight: 600;
+        }
+
+        /* Subrayado animado en morado */
+        .contact-card a::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #d5cffc; /* ← Línea morada */
+            transition: width 0.3s ease;
+            margin: 0 auto;
+        }
+
+        .contact-card:hover a::after {
+            width: 100%;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        .footer {
+            background-color: var(--white);
+            padding: 60px 24px 30px 24px;
+            border-top: 1px solid rgba(13, 13, 13, 0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo img {
+            height: 200px;
+            border-radius: 0;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links a:hover {
+            color: var(--text-main);
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(13, 13, 13, 0.05);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        /* =========================================
+   AJUSTES RESPONSIVE (MÓVILES)
+   ========================================= */
+@media (max-width: 992px) {
+    .hero-grid, .about-grid {
+        grid-template-columns: 1fr; /* Una sola columna en tablets/móviles */
+        text-align: center;
+    }
+
+    .hero-image-wrapper, .about-image {
+        justify-self: center; /* Centramos la imagen */
+        order: -1; /* Ponemos la imagen ANTES del texto en móviles para que se vea primero */
+    }
+
+    .hero-image-wrapper img, .about-image img {
+        max-width: 280px; /* Reducimos el ancho máximo en pantallas pequeñas */
+        margin: 0 auto; /* Centrado extra */
+    }
+
+    .hero-content {
+        padding-bottom: 0;
+        align-self: flex-start;
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+}
+
+        /* =========================================
+           ANIMACIONES (FADE IN / SLIDE UP)
+           ========================================= */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN (MEDIA QUERIES)
+           ========================================= */
+        @media (max-width: 992px) {
+            .hero-grid, .about-grid, .booking-grid, .office-layout {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            /* Para la imagen de la sección principal (Hero) */
+    .hero-image-wrapper img {
+        width: 100%;
+        height: 650px; /* Aumentamos un poco el alto para darle más espacio */
+        object-fit: contain; /* Esto obliga a que la imagen se vea 100% completa */
+        object-position: bottom; /* La anclamos abajo para que se vea natural */
+        transition: transform 6s ease;
+        background-color: transparent; 
+    }
+
+/* Para la imagen de la sección "Sobre mí" */
+    .about-image img {
+        width: 100%;
+        height: 650px; 
+        object-fit: contain; /* Muestra la imagen completa sin cortar */
+        object-position: center; /* La centra en su columna */
+        box-shadow: none; /* Quitamos la sombra de la imagen para que no haga un cuadro raro si sobra espacio a los lados */
+    }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 70px 20px;
+            }
+
+            .nav-menu {
+                display: none; /* Sería expandible con JS si se desea */
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .formation-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#inicio" class="logo">
+                <img src="logo_consultoria.png" alt="Logo Consultoría">
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                <li><a href="#sobre-mi" class="nav-link">Sobre mí</a></li>
+                <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                <li><a href="#consultorio" class="nav-link">Consultorio</a></li>
+                <li><a href="#agenda" class="nav-link">Agenda tu cita</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Tu bienestar emocional también merece atención profesional.</h1>
+                <p>Acompañamiento psicológico para niños, adolescentes y adultos mediante un enfoque terapéutico, cognitivo, conductual desde la ética y lo humano.</p>
+                <div class="hero-buttons">
+                    <a href="#agenda" class="btn btn-primary">Agenda una cita</a>
+                    <a href="#sobre-mi" class="btn btn-secondary">Conoce mi experiencia</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="tia.jpg" alt="Fotografía Profesional Psicoterapeuta">
+            </div>
+        </div>
+    </header>
+
+    <section id="sobre-mi" class="about section-padding reveal">
+        <div class="container about-grid">
+            <div class="about-image">
+                <img src="tia.jpg" alt="Psicoterapeuta Clínica">
+            </div>
+            <div class="about-content">
+                <h2>Sobre mí</h2>
+                <div class="about-text">
+                    <p>Psicoterapeuta con más de 25 años de trayectoria dedicados al acompañamiento psicológico clínico de niños, adolescentes y adultos. Mi compromiso profesional se centra en proveer un espacio terapéutico estrictamente seguro, ético y fundamentado en la confianza absoluta, permitiendo que cada persona desarrolle herramientas sólidas para afrontar sus desafíos emocionales, estructurar su bienestar y elevar de manera sostenible su calidad de vida.</p>
+                    <p>A lo largo de mi carrera, he fusionado la intervención clínica con el ámbito educativo, coordinando abordajes en casos complejos vinculados a dificultades del desarrollo, trastornos del lenguaje, alteraciones conductuales, TDAH, hiperactividad, optimización de habilidades sociales, regulación afectiva y procesos críticos de adaptación. Cada estrategia terapéutica se formula desde una perspectiva rigurosamente individualizada, respetando el ritmo y la dignidad del paciente, con la finalidad de propiciar un desarrollo armónico e integral.</p>
+                    <p>Mi praxis clínica se rige firmemente por los pilares de la escucha analítica activa, la empatía genuina, el respeto incondicional y la actualización científica constante. Busco de forma inquebrantable guiar procesos de transformación que faciliten el equilibrio de la salud mental y la evolución hacia una existencia consciente, plena y saludable.</p>
+                </div>
+                
+                <div class="experience-metrics">
+                    <div class="metric-badge">
+                        <div class="metric-number">25<span>+</span></div>
+                        <div class="metric-label">Años de experiencia profesional</div>
+                    </div>
+                    <ul class="experience-list">
+                        <li>Atención a niños y adolescentes</li>
+                        <li>Terapia individual para adultos</li>
+                        <li>Orientación y mediación familiar</li>
+                        <li>Intervención psicológica avanzada</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="formation section-padding reveal">
+        <div class="container">
+            <h2 class="section-title">Formación y preparación profesional</h2>
+            <p class="section-subtitle">Mi formación académica y actualización constante respaldan una práctica profesional basada en la evidencia científica, ética y compromiso con el bienestar emocional de cada paciente.</p>
+            
+            <div class="formation-gallery">
+                <div class="gallery-item">
+                    <img src="maestria.jpg" alt="Grado de Maestría Académica">
+                    <h3>Estudios de Maestría Especializada</h3>
+                </div>
+                <div class="gallery-item">
+                    <img src="certificados.jpg" alt="Certificaciones Clínicas">
+                    <h3>Certificaciones y Actualizaciones Clínicas</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="services section-padding reveal">
+        <div class="container">
+            <h2 class="section-title">Servicios Clínicos</h2>
+            <p class="section-subtitle">Abordajes psicoterapéuticos especializados diseñados bajo estándares profesionales de calidez y efectividad.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Sesión psicológica individual</h3>
+                    <p>Un espacio confidencial adaptado para explorar dinámicas internas, comprender patrones cognitivos y desarrollar mecanismos eficaces ante crisis de vida.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Evaluación psicológica</h3>
+                    <p>Aplicación e interpretación rigurosa de instrumentos psicométricos y proyectivos para determinar la impresión diagnóstica y el tratamiento.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Terapia infantil</h3>
+                    <p>Intervención basada en el juego y dinámicas lúdico-terapéuticas para procesar miedos, dificultades adaptativas o de lenguaje en la infancia.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Terapia para adolescentes</h3>
+                    <p>Orientación especializada a los desafíos relacionales, construcción de la identidad, autoestima y regulación afectiva en esta etapa crucial.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Terapia para adultos</h3>
+                    <p>Psicoterapia enfocada en el tratamiento a trastornos en salud mental, así como transiciones vitales complejas.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Orientación familiar</h3>
+                    <p>Consultoría psicoeducativa y de mediación para potenciar canales de comunicación asertiva y mitigar conflictos internos en el núcleo del hogar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <section id="consultorio" class="office section-padding reveal">
+        <div class="container office-layout">
+            <div class="office-content">
+                <h2>Nuestro Consultorio</h2>
+                <p>Nuestro espacio físico ha sido diseñado meticulosamente para proyectar un ambiente de profunda serenidad, privacidad absoluta y comodidad ergonómica. Buscamos resguardar el proceso clínico dentro de una atmósfera pacífica y sofisticada, totalmente libre de agentes distractores, propiciando que la introspección y el diálogo terapéutico fluyan de manera natural y segura.</p>
+            </div>
+            <div class="office-gallery">
+                <img src="consultoria.jpg" alt="Consultorio Vista Principal" class="office-img">
+                <img src="consultoria1.jpg" alt="Consultorio Vista Interior" class="office-img">
+            </div>
+        </div>
+    </section>
+
+   <section class="location section-padding reveal">
+    <div class="container">
+        <!-- Mapa -->
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!4v1782946119088!6m8!1m7!1s61CIHr9QW-Q8f8QaXCrf4Q!2m2!1d20.47435443728436!2d-99.20094910898436!3f218.58066953231642!4f-7.1239800910945945!5f2.299968626952992" 
+                width="600" 
+                height="450" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
+        
+        <!-- Detalles (FUERA del map-container) -->
+        <div class="location-details">
+            <h3>Consultorio de Psicoterapia</h3>
+            <a href="https://maps.app.goo.gl/MQao1YgTAqNMPDgF8" target="_blank" class="btn btn-secondary">
+                 ¿Cómo llegar?
+            </a>
+        </div>
+    </div>
+</section>
+
+    <section id="agenda" class="booking section-padding reveal">
+        <div class="container">
+            <h2 class="section-title">Agenda tu cita</h2>
+            <p class="section-subtitle">Selecciona la fecha y el horario de tu preferencia, completa tus datos de contacto y confirma tu solicitud cómodamente vía WhatsApp.</p>
+            
+            <div class="booking-grid">
+                <div class="calendar-wrapper">
+                    <div class="calendar-header">
+                        <button class="calendar-btn" id="prev-month">&#10094;</button>
+                        <h3 id="month-year-display">Junio 2026</h3>
+                        <button class="calendar-btn" id="next-month">&#10095;</button>
+                    </div>
+                    <div class="weekdays">
+                        <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
+                    </div>
+                    <div class="days-grid" id="days-container">
+                        </div>
+
+                    <div class="time-wrapper">
+                        <h4>Horarios disponibles</h4>
+                        <div class="time-slots" id="slots-container">
+                            <div class="slot" data-time="04:00 PM">04:00 PM</div>
+                            <div class="slot" data-time="05:00 PM">05:00 PM</div>
+                            <div class="slot" data-time="06:00 PM">06:00 PM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-wrapper">
+                    <form id="appointment-form">
+                        <div class="form-group">
+                            <label for="fullname">Nombre completo *</label>
+                            <input type="text" id="fullname" required placeholder="Ej. María González">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="age">Edad *</label>
+                                <input type="number" id="age" required placeholder="Ej. 28">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Teléfono de contacto *</label>
+                                <input type="tel" id="phone" required placeholder="Ej. 7711234567">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico *</label>
+                            <input type="email" id="email" required placeholder="ejemplo@correo.com">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="modality">Modalidad de sesión *</label>
+                                <select id="modality" required>
+                                    <option value="Presencial">Presencial (En Consultorio)</option>
+                                    <option value="En línea">En línea (Videoconsulta)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reason">Motivo de consulta *</label>
+                                <input type="text" id="reason" required placeholder="Ej. Apoyo emocional, Ansiedad">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="comments">Comentarios adicionales</label>
+                            <textarea id="comments" placeholder="Escribe aquí cualquier detalle extra relevante..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-whatsapp">Agendar por WhatsApp</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <section id="contacto" class="contact section-padding reveal">
+        <div class="container contact-grid">
+            <div class="contact-card">
+                <h3>Dirección</h3>
+                <p>
+                    <a href="https://maps.app.goo.gl/qXbaychb4T3M59KH6" target="_blank" rel="noopener noreferrer">
+                        Consultorio Privado de Psicoterapia
+                    </a>
+                </p>
+            </div>
+            <div class="contact-card">
+                <h3>WhatsApp</h3>
+                <p>
+                    <a href="https://wa.me/5217721674407" target="_blank" rel="noopener noreferrer">
+                        +52 1 772 167 4407
+                    </a>
+                </p>
+            </div>
+            
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="logo_consultoria.png" alt="Logo de Consultoría">
+            </div>
+            <ul class="footer-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#agenda">Agenda tu cita</a></li>
+            </ul>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Consultorio de Psicoterapia. Todos los derechos reservados.</p>
+                <a href="#privacy">Aviso de Privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* =========================================
+           DINÁMICA DE NAVBAR & ACTIVE LINKS
+           ========================================= */
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        /* =========================================
+           SCROLL REVEAL (ANIMACIONES SUAVES)
+           ========================================= */
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            for (let i = 0; i < reveals.length; i++) {
+                let windowHeight = window.innerHeight;
+                let elementTop = reveals[i].getBoundingClientRect().top;
+                let elementVisible = 100;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        /* =========================================
+           SISTEMA DEL CALENDARIO INTERACTIVO
+           ========================================= */
+        const monthYearDisplay = document.getElementById('month-year-display');
+        const daysContainer = document.getElementById('days-container');
+        const prevMonthBtn = document.getElementById('prev-month');
+        const nextMonthBtn = document.getElementById('next-month');
+
+        let currentDate = new Date();
+        let selectedDateStr = "";
+        let selectedTimeStr = "";
+
+        const months = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+        function renderCalendar() {
+            daysContainer.innerHTML = "";
+            let year = currentDate.getFullYear();
+            let month = currentDate.getMonth();
+
+            monthYearDisplay.innerText = `${months[month]} ${year}`;
+
+            let firstDayIndex = new Date(year, month, 1).getDay();
+            let lastDay = new Date(year, month + 1, 0).getDate();
+
+            // Rellenar espacios vacíos del mes anterior
+            for (let i = 0; i < firstDayIndex; i++) {
+                let emptyDiv = document.createElement('div');
+                emptyDiv.classList.add('day', 'empty');
+                daysContainer.appendChild(emptyDiv);
+            }
+
+            // Crear días del mes actual
+            let today = new Date();
+            for (let day = 1; day <= lastDay; day++) {
+                let dayDiv = document.createElement('div');
+                dayDiv.classList.add('day');
+                dayDiv.innerText = day;
+
+                // Deshabilitar días pasados por ética de agendamiento
+                let checkDate = new Date(year, month, day);
+                if (checkDate < today && checkDate.toDateString() !== today.toDateString()) {
+                    dayDiv.classList.add('disabled');
+                } else {
+                    dayDiv.addEventListener('click', () => {
+                        document.querySelectorAll('.day').forEach(d => d.classList.remove('selected'));
+                        dayDiv.classList.add('selected');
+                        selectedDateStr = `${day} de ${months[month]}, ${year}`;
+                    });
+                }
+                daysContainer.appendChild(dayDiv);
+            }
+        }
+
+        prevMonthBtn.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        });
+
+        nextMonthBtn.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+        renderCalendar();
+
+        // Control de Slots de Horas
+        const slots = document.querySelectorAll('.slot');
+        slots.forEach(slot => {
+            slot.addEventListener('click', () => {
+                slots.forEach(s => s.classList.remove('selected'));
+                slot.classList.add('selected');
+                selectedTimeStr = slot.getAttribute('data-time');
+            });
+        });
+
+        /* =========================================
+           GENERADOR AUTOMÁTICO DE ENLACE DE WHATSAPP
+           ========================================= */
+        const form = document.getElementById('appointment-form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!selectedDateStr) {
+                alert("Por favor, selecciona una fecha en el calendario.");
+                return;
+            }
+            if (!selectedTimeStr) {
+                alert("Por favor, selecciona un horario disponible.");
+                return;
+            }
+
+            const fullname = document.getElementById('fullname').value;
+            const age = document.getElementById('age').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const modality = document.getElementById('modality').value;
+            const reason = document.getElementById('reason').value;
+            const comments = document.getElementById('comments').value || "Ninguno";
+
+            // Estructura del mensaje solicitado con formato limpio
+            const message = `Hola, buen día.
+Mi nombre es ${fullname} y me gustaría agendar una sesión de terapia psicológica.
+
+Mis datos son:
+• Nombre: ${fullname}
+• Edad: ${age}
+• Teléfono: ${phone}
+• Correo: ${email}
+• Modalidad: ${modality}
+• Fecha solicitada: ${selectedDateStr}
+• Hora solicitada: ${selectedTimeStr}
+• Motivo de consulta:
+${reason}
+
+Comentarios adicionales:
+${comments}
+
+Quedo atento(a) a su disponibilidad.
+Muchas gracias.`;
+
+            // Codificación limpia de caracteres especiales para la URL de WhatsApp
+            const whatsappNumber = "5217721674407";
+            const encodedText = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedText}`;
+
+            // Apertura automática de pestaña externa
+            window.open(whatsappURL, '_blank');
+        });
+    </script>
+</body>
+</html>
